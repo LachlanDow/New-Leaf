@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: chirp160-postgres
+    restart: unless-stopped
+    # Bind strictly to 127.0.0.1 so local dev DB is never exposed on public Wi-Fi LANs
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: chirp_app
+      POSTGRES_PASSWORD: chirp_local_dev_only
+      POSTGRES_DB: chirp160
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chirp_app -d chirp160"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

@@ -1,0 +1,20 @@
+{
+  "name": "@chirp160/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/app.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node ./dist/index.js"
+  },
+  "dependencies": {
+    "@chirp160/shared": "*",
+    "@hono/node-server": "^2.2.0",
+    "@hono/zod-validator": "^0.9.3",
+    "hono": "^4.7.4",
+    "zod": "^4.6.7"
+  }
+}

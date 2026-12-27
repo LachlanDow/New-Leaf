@@ -1,0 +1,10 @@
+{
+  "name": "Chirp160",
+  "short_name": "Chirp160",
+  "description": "160-character pure-text social cards",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090b",
+  "theme_color": "#09090b"
+}

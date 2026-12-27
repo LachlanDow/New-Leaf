@@ -1,0 +1,71 @@
+name: CI Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Least-privilege token permissions
+permissions:
+  contents: read
+
+# Cancel superseded runs on the same PR branch to conserve free GitHub Actions minutes
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  ci-gate:
+    name: ci-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: chirp_app
+          POSTGRES_PASSWORD: chirp_ci_ephemeral
+          POSTGRES_DB: chirp160_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U chirp_app -d chirp160_test"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=10
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://chirp_app:chirp_ci_ephemeral@127.0.0.1:5432/chirp160_test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Verify Postgres 16 extensions (pg_trgm & citext)
+        run: |
+          PGPASSWORD=chirp_ci_ephemeral psql -h 127.0.0.1 -U chirp_app -d chirp160_test \
+            -c "CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS citext;"
+
+      - name: Install dependencies (deterministic lockfile)
+        run: npm ci
+
+      - name: Lint, format & strict TypeScript check
+        run: npm run check
+
+      - name: Run unit & security test suite
+        run: npm test
+
+      - name: Build production bundles (shared + API + PWA)
+        run: npm run build
+
+      - name: Audit high/critical dependency vulnerabilities
+        run: npm audit --audit-level=high
