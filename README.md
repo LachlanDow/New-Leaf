@@ -1,4 +1,4 @@
-# Chirp160 — Ultra-Simple, Secure 160-Character Social PWA
+# New Leaf — Ultra-Simple, Secure 160-Character Social PWA
 
 A worldwide-ready, minimalist text microblogging PWA combining **early Twitter's 160-character pure-text constraint** with **TikTok's full-screen vertical card swipe UX and engagement-velocity discovery engine**.
 
@@ -8,9 +8,9 @@ See [PLAN.md](./PLAN.md) for the complete 26-item Architectural Decision Registe
 
 ## Monorepo Structure
 
-- `packages/shared` (`@chirp160/shared`): Isomorphic TypeScript security & validation core — 160-Grapheme `Intl.Segmenter` counter, Zalgo/Bidi/control-character sanitizer, `@mention` plain-text tokenizer (zero external clickable links), UUIDv7 generator, and shared Zod API schemas.
-- `apps/api` (`@chirp160/api`): Stateless Node.js + Hono TypeScript API server with strict security headers, health checks, and end-to-end RPC types.
-- `apps/web` (`@chirp160/web`): React 19 + Vite Progressive Web App shell consuming `@chirp160/shared` and Hono RPC types.
+- `packages/shared` (`@newleaf/shared`): Isomorphic TypeScript security & validation core — 160-Grapheme `Intl.Segmenter` counter, Zalgo/Bidi/control-character sanitizer, `@mention` plain-text tokenizer (zero external clickable links), UUIDv7 generator, and shared Zod API schemas.
+- `apps/api` (`@newleaf/api`): Stateless Node.js + Hono TypeScript API server with strict security headers, health checks, and end-to-end RPC types.
+- `apps/web` (`@newleaf/web`): React 19 + Vite Progressive Web App shell consuming `@newleaf/shared` and Hono RPC types.
 
 ---
 

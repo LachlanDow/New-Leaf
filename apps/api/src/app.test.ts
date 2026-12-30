@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createApp } from './app.js';
 
-describe('@chirp160/api — Health & Security Headers Baseline', () => {
+describe('@newleaf/api — Health & Security Headers Baseline', () => {
   const app = createApp();
 
   it('returns 200 on /healthz with strict CSP, HSTS, and X-Frame-Options headers', async () => {
@@ -14,7 +14,7 @@ describe('@chirp160/api — Health & Security Headers Baseline', () => {
 
     const body = (await res.json()) as { status: string; service: string };
     expect(body.status).toBe('ok');
-    expect(body.service).toBe('chirp160-api');
+    expect(body.service).toBe('newleaf-api');
   });
 
   it('validates 160-grapheme posts and rejects Bidi spoofing or 161-grapheme payloads', async () => {

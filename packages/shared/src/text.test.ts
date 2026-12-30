@@ -8,7 +8,7 @@ import {
 } from './text.js';
 import { generateUuidV7, isValidUuid } from './uuid.js';
 
-describe('@chirp160/shared — 160-Grapheme & Internationalization Rules', () => {
+describe('@newleaf/shared — 160-Grapheme & Internationalization Rules', () => {
   it('counts multi-codepoint ZWJ family emojis and flags as 1 grapheme each', () => {
     // '👨‍👩‍👧‍👦' is 11 UTF-16 code units in JS `.length`, but 1 human character!
     expect('👨‍👩‍👧‍👦'.length).toBe(11);
@@ -59,7 +59,7 @@ describe('@chirp160/shared — 160-Grapheme & Internationalization Rules', () =>
   });
 });
 
-describe('@chirp160/shared — Security Sanitization & Anti-Abuse Invariants', () => {
+describe('@newleaf/shared — Security Sanitization & Anti-Abuse Invariants', () => {
   it('rejects ASCII control characters and Bidirectional Trojan-Source overrides', () => {
     const nullByte = sanitizeAndValidatePostText('hello\u0000world');
     expect(nullByte.ok).toBe(false);
@@ -106,7 +106,7 @@ describe('@chirp160/shared — Security Sanitization & Anti-Abuse Invariants', (
   });
 });
 
-describe('@chirp160/shared — UUIDv7, FYP Dwell Calibration & Zod DTOs', () => {
+describe('@newleaf/shared — UUIDv7, FYP Dwell Calibration & Zod DTOs', () => {
   it('generates RFC 9562 time-ordered UUIDv7 identifiers', () => {
     const idEarly = generateUuidV7(1_700_000_000_000);
     const idLater = generateUuidV7(1_700_000_005_000);
