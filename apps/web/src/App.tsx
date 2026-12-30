@@ -3,13 +3,13 @@ import {
   countGraphemes,
   sanitizeAndValidatePostText,
   tokenizePostSegments,
-} from '@chirp160/shared';
+} from '@newleaf/shared';
 import { useState } from 'react';
 
 const INITIAL_DRAFT =
   '160 characters. No image uploads, no phishing links (https://example.com stays plain text), and clean @mentions like @alice 👨‍👩‍👧‍👦';
 
-export function App() {
+export const App = () => {
   const [draft, setDraft] = useState<string>(INITIAL_DRAFT);
   const [liked, setLiked] = useState<boolean>(false);
 
@@ -92,4 +92,4 @@ export function App() {
       </footer>
     </main>
   );
-}
+};

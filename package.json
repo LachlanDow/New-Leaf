@@ -1,5 +1,5 @@
 {
-  "name": "chirp160-monorepo",
+  "name": "newleaf-monorepo",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -13,10 +13,12 @@
     "check": "npm run lint && npm run typecheck",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "npm run build --workspace=@chirp160/shared && npm run typecheck --workspaces",
+    "typecheck": "npm run build --workspace=@newleaf/shared && npm run typecheck --workspaces",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build": "npm run build --workspace=@chirp160/shared && npm run build --workspace=@chirp160/api && npm run build --workspace=@chirp160/web",
+    "build": "npm run build --workspace=@newleaf/shared && npm run build --workspace=@newleaf/api && npm run build --workspace=@newleaf/web",
+    "db:generate": "npm run db:generate --workspace=@newleaf/api",
+    "db:migrate": "npm run db:migrate --workspace=@newleaf/api",
     "dev:db": "docker compose up -d",
     "dev:db:down": "docker compose down"
   },
